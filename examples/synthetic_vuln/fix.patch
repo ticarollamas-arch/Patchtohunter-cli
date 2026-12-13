@@ -1,0 +1,17 @@
+--- a/app.py
++++ b/app.py
+@@ -1,9 +1,11 @@
+-"""Synthetic example ONLY. Intentionally vulnerable path join for OSPH demo/tests."""
++"""Synthetic example ONLY, patched version used to generate fix.patch."""
+ from pathlib import Path
+ 
+ BASE = Path("/tmp/osph-demo-base")
+ 
+ def read_user_file(base, user_input):
+-    # VULNERABLE (synthetic): no confinement check, ../ escapes base.
+-    path = Path(base) / user_input
++    base_path = Path(base).resolve()
++    path = (base_path / user_input).resolve()
++    if base_path not in path.parents and path != base_path:
++        raise ValueError("path traversal blocked")
+     return path.read_text(encoding="utf-8")

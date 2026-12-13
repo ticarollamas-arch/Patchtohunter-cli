@@ -1,0 +1,39 @@
+# Exemplo de ~/.opensourcepatchhunter/config.toml — NUNCA coloque chaves aqui (use `osph config add-key` ou variáveis de ambiente).
+# external_send / network_research: ask | allow | deny.  keys.extra_sequences: veja `osph keys` (Fn+P).
+# Modelo local (Ollama): osph config local <modelo>  → cria [providers.local] enabled = true
+
+[osph]
+researcher = "Ana Caroline Lamas"
+organization = "CyberHuntLab"
+language = "pt-BR"
+offline = false
+external_send = "ask"
+network_research = "ask"
+
+[keys]
+pause = ["ctrl+p", "f8"]
+extra_sequences = []
+
+[limits]
+max_file_bytes = 1000000
+max_files = 200000
+checkpoint_every_files = 50
+test_timeout_s = 300
+cpu_seconds = 600
+memory_mb = 1536
+disk_mb = 512
+max_procs = 0
+
+[sandbox]
+network_disabled = true
+backend = "auto"
+
+[providers]
+priority = ["groq", "gemini", "openrouter", "cerebras", "sambanova", "mistral", "nvidia", "deepseek", "github", "huggingface", "openai", "anthropic", "local"]
+active = ""
+monthly_budget_usd = 0.0
+prefer_free = true
+
+[web]
+host = "127.0.0.1"
+port = 8765

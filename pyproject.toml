@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opensource-patch-hunter"
+version = "2.3.2"
+description = "OpenSource Patch Hunter (OSPH) 2.3 — agente conversacional para pesquisa de segurança open source, causa raiz, patches, testes de regressão e Patch Rewards (CyberHuntLab)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ana Caroline Lamas" }]
+keywords = ["security", "open-source", "patch-rewards", "appsec", "static-analysis", "regression-testing", "kali-linux"]
+# Núcleo usa só a biblioteca padrão. rich/prompt_toolkit dão a interface completa de terminal
+# (mesma experiência do ChatToGitBounty); sem eles o OSPH funciona em modo texto simples.
+dependencies = ["rich>=13.7", "prompt_toolkit>=3.0"]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+osph = "osph.cli.main:main"
+
+[project.urls]
+Homepage = "https://cyberhuntlab.com.br"
+
+[tool.setuptools.packages.find]
+include = ["osph*"]
+
+[tool.setuptools.package-data]
+osph = ["web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
