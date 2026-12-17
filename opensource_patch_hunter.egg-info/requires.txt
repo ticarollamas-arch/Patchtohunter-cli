@@ -1,0 +1,8 @@
+rich>=13.7
+prompt_toolkit>=3.0
+
+[dev]
+pytest>=8
+
+[pdf]
+pypdf>=4

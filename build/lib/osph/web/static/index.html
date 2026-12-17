@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSource Patch Hunter 1.0</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">⬢</div>
+  <div class="brand">
+    <h1>OPENSOURCE PATCH HUNTER 1.0</h1>
+    <p class="by">CyberHuntLab — Ana Caroline Lamas</p>
+    <p class="tag">Open Source Security Engineering &amp; Patch Rewards</p>
+  </div>
+  <dl class="meta">
+    <dt>Provider</dt><dd id="m-provider">…</dd>
+    <dt>Model</dt><dd id="m-model">…</dd>
+    <dt>Session</dt><dd id="m-session">…</dd>
+    <dt>Status</dt><dd id="m-status">…</dd>
+  </dl>
+</header>
+<div class="bar"></div>
+<main>
+  <section id="chat" aria-live="polite"></section>
+  <aside>
+    <h2>Tarefa</h2>
+    <div id="task">nenhuma</div>
+    <div class="progress"><div id="prog"></div></div>
+    <div class="btns">
+      <button id="b-pause" title="Ctrl+P / F8">⏸ Pausar</button>
+      <button id="b-resume">▶ Continuar</button>
+      <button id="b-stop" class="danger">■ Parar</button>
+    </div>
+    <h2>Investigação</h2>
+    <div id="inv">—</div>
+    <h2>Relatórios</h2>
+    <ul id="files"></ul>
+  </aside>
+</main>
+<footer>
+  <label class="upload" title="Enviar arquivo (ZIP, log, imagem, PDF, patch)">📎<input type="file" id="file"></label>
+  <textarea id="msg" rows="2" placeholder="Converse normalmente: “analisa essa pasta /caminho”, “pode continuar”…"></textarea>
+  <button id="send">Enviar</button>
+</footer>
+<div id="modal" hidden>
+  <div class="box">
+    <p id="q"></p><p id="qd" class="dim"></p>
+    <div class="btns"><button id="yes">Autorizar</button><button id="no" class="danger">Não</button></div>
+  </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
